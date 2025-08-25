@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EventEase - CR Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.3/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+
+  <h2 class="text-3xl font-bold mb-6 text-blue-600 text-center">📊 Event Payment Dashboard</h2>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full bg-white rounded-lg shadow overflow-hidden">
+      <thead class="bg-blue-600 text-white">
+        <tr>
+          <th class="py-2 px-4">Name</th>
+          <th class="py-2 px-4">Roll No</th>
+          <th class="py-2 px-4">Email</th>
+          <th class="py-2 px-4">Event</th>
+          <th class="py-2 px-4">Amount</th>
+          <th class="py-2 px-4">Status</th>
+          <th class="py-2 px-4">Payment ID</th>
+          <th class="py-2 px-4">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr class="border-b hover:bg-gray-100">
+          <td class="py-2 px-4">{{row[0]}}</td>
+          <td class="py-2 px-4">{{row[1]}}</td>
+          <td class="py-2 px-4">{{row[2]}}</td>
+          <td class="py-2 px-4">{{row[3]}}</td>
+          <td class="py-2 px-4">₹{{row[4]}}</td>
+          <td class="py-2 px-4 font-semibold {% if row[5]=='paid' %}text-green-600{% else %}text-red-600{% endif %}">{{row[5]}}</td>
+          <td class="py-2 px-4">{{row[6]}}</td>
+          <td class="py-2 px-4">{{row[7]}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
