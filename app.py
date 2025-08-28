@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, jsonify
+from flask import Flask, render_template, request, redirect, url_for
 import razorpay
 import sqlite3
 import datetime
@@ -28,9 +28,37 @@ def init_db():
 
 init_db()
 
+# --- Hardcoded CR Credentials ---
+CR_USERNAME = "cruser"
+CR_PASSWORD = "crpass"
+
 # --- Routes ---
 @app.route("/")
 def home():
+    return redirect(url_for("login"))
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        role = request.form.get("role")
+
+        if role == "student":
+            return redirect(url_for("student_index"))
+
+        elif role == "cr":
+            username = request.form.get("username")
+            password = request.form.get("password")
+
+            if username == CR_USERNAME and password == CR_PASSWORD:
+                return redirect(url_for("dashboard"))
+            else:
+                return render_template("login.html", error="Invalid CR credentials")
+
+    return render_template("login.html")
+
+# --- Student Index (Payment Form) ---
+@app.route("/index")
+def student_index():
     return render_template("index.html")   # student payment form
 
 @app.route("/create_order", methods=["POST"])
@@ -65,7 +93,6 @@ def create_order():
 def payment_success():
     data = request.form.to_dict()
     try:
-        # Verify payment signature
         razorpay_client.utility.verify_payment_signature(data)
 
         # Update DB status to 'paid'
@@ -82,6 +109,7 @@ def payment_success():
     except razorpay.errors.SignatureVerificationError:
         return "Payment Failed ❌"
 
+# --- CR Dashboard ---
 @app.route("/dashboard")
 def dashboard():
     conn = sqlite3.connect("payments.db")

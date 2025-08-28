@@ -3,19 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <title>EventEase - Student Payment</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.3/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<body class="bg-gray-900 flex items-center justify-center min-h-screen font-sans">
 
-  <div class="bg-white p-10 rounded-xl shadow-lg w-full max-w-md">
-    <h2 class="text-2xl font-bold mb-5 text-center text-blue-600">🎉 EventEase Payment</h2>
+  <div class="bg-gray-800 p-10 rounded-2xl shadow-2xl w-full max-w-md border border-gray-700">
+    <h2 class="text-3xl font-extrabold mb-6 text-center text-indigo-400">🎉 EventEase Payment</h2>
+    <p class="text-gray-400 text-center mb-8 text-sm">Fill in your details and proceed with secure payment.</p>
 
-    <form action="/create_order" method="POST" class="space-y-4">
-      <input type="text" name="name" placeholder="Your Name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" required>
-      <input type="text" name="roll" placeholder="Roll Number" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" required>
-      <input type="email" name="email" placeholder="Email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" required>
-      <input type="text" name="event" placeholder="Event Name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" required>
-      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">Pay ₹100</button>
+    <form action="/create_order" method="POST" class="space-y-5">
+      <div>
+        <input type="text" name="name" placeholder="Your Name" 
+               class="w-full px-4 py-3 bg-gray-700 text-gray-200 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+               required>
+      </div>
+      <div>
+        <input type="text" name="roll" placeholder="Roll Number" 
+               class="w-full px-4 py-3 bg-gray-700 text-gray-200 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+               required>
+      </div>
+      <div>
+        <input type="email" name="email" placeholder="Email" 
+               class="w-full px-4 py-3 bg-gray-700 text-gray-200 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+               required>
+      </div>
+      <div>
+        <input type="text" name="event" placeholder="Event Name" 
+               class="w-full px-4 py-3 bg-gray-700 text-gray-200 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+               required>
+      </div>
+      <button type="submit" 
+              class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold text-lg shadow-md hover:bg-indigo-700 hover:shadow-lg transition duration-200">
+        💳 Pay ₹100
+      </button>
     </form>
   </div>
 
